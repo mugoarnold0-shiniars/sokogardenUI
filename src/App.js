@@ -21,6 +21,8 @@ function App() {
       <Route path="/addproduct" element={<Addproduct/>}/>
       <Route path="/signin" element={<Signin/>}/>
       <Route path="/signup" element={<Signup/>}/>
+      
+
       <Route path="*" element={<Notfound/>}/>
 
     </Routes>

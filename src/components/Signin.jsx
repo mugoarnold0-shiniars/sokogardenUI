@@ -1,11 +1,15 @@
 import React, { useState } from 'react'
 import Loader from './Loader'
 import axios from 'axios'
+import { useNavigate } from 'react-router-dom'
 
 
 const Signin = () => {
   const[email,setEmail]=useState("")
   const[password,setPassword]=useState("")
+  // import useNavigate hook which will helpp u to move one page to the other
+  const navigate = useNavigate()
+
 
   // create three additional hooks
   const[loading,setLoading]=useState(false)
@@ -28,21 +32,22 @@ const Signin = () => {
       setLoading(false)
       
       console.log(response.data)
-      if (response.data.message =="Login successful"){
-        setSuccess(response.data.message)
-      }
-      else{
-        setError(response.data.message)
-      }
-
+      if (response.data.message =="Login succesful"){
+      localStorage.setItem("user",JSON.stringify(response.data.user))
+        navigate("/")
+          }
+    else{
+      setError(response.data.message)
     }
-    catch{
+  }
+    catch(error){
       // set the loading to false so that it stops loading
       setLoading(false)
       setError("An error occured....")
 
     }
   }
+
   return (
     <div className='row justify-content-center mt-4'>
       <div className="col-md-6 card shadow p-4 text-center">
@@ -59,7 +64,7 @@ const Signin = () => {
         onChange={(e)=>setEmail(e.target.value)}
         /> <br />
         {/* {email} */}
-        <input type="text"
+        <input type="password"
         className='form-control'
         placeholder="Verify your password here"
         required
