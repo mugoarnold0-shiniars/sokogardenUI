@@ -47,7 +47,7 @@ const Addproduct = () => {
           <h1 className='text-center'>Add product</h1>
 
           {/* Loader */}
-        {loading }
+          {loading && <Loader />}
 
 {/* Messages */}
 {success && <p className="text-success">{success}</p>}
