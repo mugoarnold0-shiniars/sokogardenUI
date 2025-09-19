@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from 'react-router-dom'
 const Footer = () => {
+  const [success,setSuccess]=useState("")
   return (
     <div className="">
       {/* Footer */}
@@ -73,24 +74,16 @@ const Footer = () => {
                   }}
                 />
                 <p>
-                  <a href="#!" className="text-white">
-                    Add product
-                  </a>
+                  <Link to = "/addproduct" >Add product</Link>
                 </p>
                 <p>
-                  <a href="#!" className="text-white">
-                   Signup
-                  </a>
+                  <Link to = "/signup">Signup</Link>
                 </p>
                 <p>
-                  <a href="#!" className="text-white">
-                   Signin
-                  </a>
+                <Link to = "/signin">Signin</Link>
                 </p>
                 <p>
-                  <a href="#!" className="text-white">
-                    About Us
-                  </a>
+                <Link to = "/aboutus">About us</Link>
                 </p>
               </div>
 
@@ -106,7 +99,7 @@ const Footer = () => {
                   }}
                 />
                 <p>
-                  <a href="#!" className="text-white">
+                  <a href="" className="text-white">
                     Your Account
                   </a>
                 </p>
